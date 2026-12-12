@@ -1,0 +1,20 @@
+# 统一换行，避免 Windows 脚本在 Linux/macOS 克隆后被改成 LF 而无法直接运行
+* text=auto
+
+*.ps1   text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.ini   text eol=crlf
+
+# 文档与配置保持 LF：GitHub 渲染与跨平台 diff 更干净
+*.md    text eol=lf
+*.json  text eol=lf
+*.txt   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+.editorconfig  text eol=lf
+
+# 二进制：不做任何文本处理
+*.exe   binary
+*.pdb   binary
+*.zip   binary

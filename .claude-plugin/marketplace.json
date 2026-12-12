@@ -1,0 +1,30 @@
+{
+  "name": "windows-rdp-skills",
+  "owner": {
+    "name": "linruowuyin"
+  },
+  "metadata": {
+    "description": "开第二个独立会话：物理会话留给键鼠自动化脚本，你从 RDP 连另一个会话，两边输入互不抢占。只读体检 + 一键部署",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "windows-rdp-checkup",
+      "description": "只读体检 Windows 远程桌面：能否开第二个会话、键鼠脚本会不会被解放、rdpmulti/rdpwrap 是否生效、termsrv.dll 有没有可用偏移、3389 监听与服务状态。零权限、零改动，先跑一遍再决定是否部署。",
+      "source": "./checkup",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "windows-rdp-multiuser",
+      "description": "开第二个独立会话，让物理会话继续跑键鼠自动化脚本，自己 RDP 连进来操作、键鼠互不抢占；也用于多人同时登录。rdpmulti 内存热补丁为主（不落盘、按 PDB 定位）、rdpwrap 兜底，带部署前快照、一键回滚与变更清单。需要管理员权限。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}

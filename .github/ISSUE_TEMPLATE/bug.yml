@@ -1,0 +1,57 @@
+name: Bug 报告
+description: 脚本报错、结果与预期不符、部署后连不上
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先跑 `scripts\self_heal.ps1 -Report`，它生成的报告已去掉用户名、密码和计算机名，直接贴进来最省事。
+
+        如果还没部署，跑 `checkup\scripts\checkup.ps1` 并把输出贴上来。
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 现象
+      description: 哪一步、看到了什么。有报错原文就贴原文。
+      placeholder: 跑 deploy_rdpmulti.ps1 到「打补丁」这步返回 APPLY_FAILED，日志最后几行是……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望
+      description: 你原本以为会发生什么。
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 系统版本
+      description: `winver` 里那一串，比如 Windows 11 24H2 (26100.2314)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从干净状态开始的话，怎么走到出问题这一步。
+      placeholder: |
+        1. 全新机器，未装过任何多会话方案
+        2. 双击 run-as-admin.cmd
+        3. 部署到第 5 步报错
+    validations:
+      required: false
+
+  - type: textarea
+    id: report
+    attributes:
+      label: 诊断报告
+      description: `self_heal.ps1 -Report` 或 `checkup.ps1` 的输出
+      render: markdown
+    validations:
+      required: false

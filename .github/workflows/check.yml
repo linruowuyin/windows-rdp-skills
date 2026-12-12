@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+    paths: ['**/*.ps1', '**/*.md', '**/*.json', '.github/workflows/check.yml']
+  pull_request:
+    paths: ['**/*.ps1', '**/*.md', '**/*.json', '.github/workflows/check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 自检（语法 / 编码 / 版本 / 文档）
+        shell: pwsh
+        run: ./scripts/check.ps1
+
+      # 单独一步、不阻断：风格类告警不该淹掉上面的硬检查
+      - name: PSScriptAnalyzer（仅 Error）
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser -SkipPublisherCheck
+          $r = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          if ($r) { $r | Format-Table -AutoSize | Out-String | Write-Host; exit 1 }
+          Write-Host '无 Error 级问题'

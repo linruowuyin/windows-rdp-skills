@@ -1,0 +1,14 @@
+# 运行时产物，不入库
+logs/
+checkup/logs/
+knowledge/cache/
+knowledge/index.json
+knowledge/index.json.corrupt.*
+knowledge/heal_history.jsonl
+
+# 安装器记账文件，每台机器不同
+installed.json
+
+# 随包保留的离线基底（需要入库，勿删）
+# knowledge/rdpwrap_community_cached.ini
+# knowledge/rdpwrap_community_stamp.txt
